@@ -17,9 +17,10 @@ import { destinationLinks } from '../src/data/links';
 import type { DestinationLink } from '../src/types';
 import { writeFileSync } from 'fs';
 import { createInterface } from 'readline';
+import { fileURLToPath } from 'url';
 
 const TIMEOUT_MS = 10_000;
-const LINKS_FILE = new URL('../src/data/links.ts', import.meta.url).pathname;
+const LINKS_FILE = fileURLToPath(new URL('../src/data/links.ts', import.meta.url));
 
 // ── Colours ────────────────────────────────────────────────────────────────
 const c = {
