@@ -1,4 +1,5 @@
 import type { Destination } from '../types';
+import { destinationLinks } from './links';
 
 export const destinations: Destination[] = [
   {
@@ -12,11 +13,7 @@ export const destinations: Destination[] = [
     lat: 35.6762,
     lon: 139.6503,
     imageUrl: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
-    links: [
-      { name: 'Tokyo Tourism (Go Tokyo)', url: 'https://www.gotokyo.org/en/' },
-      { name: 'Senso-ji Temple', url: 'https://www.senso-ji.jp/' },
-      { name: 'Shinjuku Gyoen', url: 'https://www.env.go.jp/garden/shinjukugyoen/english/' },
-    ],
+    links: destinationLinks['tokyo'],
   },
   {
     id: 'kamakura',
@@ -29,11 +26,7 @@ export const destinations: Destination[] = [
     lat: 35.3197,
     lon: 139.5501,
     imageUrl: 'https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=800&q=80',
-    links: [
-      { name: 'Kotoku-in (Great Buddha)', url: 'https://www.kotoku-in.or.jp/' },
-      { name: 'Tsurugaoka Hachimangu', url: 'https://www.hachimangu.or.jp/' },
-      { name: 'Kamakura Tourism', url: 'https://www.trip-kamakura.com/en/' },
-    ],
+    links: destinationLinks['kamakura'],
   },
   {
     id: 'matsudayama',
@@ -46,11 +39,7 @@ export const destinations: Destination[] = [
     lat: 35.3440,
     lon: 139.1492,
     imageUrl: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80',
-    links: [
-      { name: 'Nishihirahata Park (Herb Garden)', url: 'https://nisihira-park.org/herb00/' },
-      { name: 'Matsuda Town Official', url: 'https://www.town.matsuda.kanagawa.jp/' },
-      { name: 'Kanagawa Tourism', url: 'https://www.kanagawa-kankou.or.jp/en/' },
-    ],
+    links: destinationLinks['matsudayama'],
   },
   {
     id: 'kyoto',
@@ -63,11 +52,7 @@ export const destinations: Destination[] = [
     lat: 35.0116,
     lon: 135.7681,
     imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80',
-    links: [
-      { name: 'Kyoto City Tourism', url: 'https://kyoto.travel/en/' },
-      { name: 'Fushimi Inari Taisha', url: 'https://inari.jp/en/' },
-      { name: 'Kinkaku-ji (Golden Pavilion)', url: 'https://www.shokoku-ji.jp/kinkakuji/' },
-    ],
+    links: destinationLinks['kyoto'],
   },
   {
     id: 'osaka',
@@ -80,11 +65,7 @@ export const destinations: Destination[] = [
     lat: 34.6937,
     lon: 135.5023,
     imageUrl: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?w=800&q=80',
-    links: [
-      { name: 'Osaka Tourism', url: 'https://osaka-info.jp/en/' },
-      { name: 'Osaka Castle', url: 'https://www.osakacastle.net/' },
-      { name: 'Universal Studios Japan', url: 'https://www.usj.co.jp/web/en/us' },
-    ],
+    links: destinationLinks['osaka'],
   },
   {
     id: 'kanazawa',
@@ -97,11 +78,7 @@ export const destinations: Destination[] = [
     lat: 36.5613,
     lon: 136.6562,
     imageUrl: 'https://images.unsplash.com/photo-1599789197514-47270cd526b4?w=800&q=80',
-    links: [
-      { name: 'Visit Kanazawa', url: 'https://www.visitkanazawa.jp/en/' },
-      { name: 'Kenroku-en Garden', url: 'https://kenrokuen.or.jp/en/' },
-      { name: '21st Century Museum', url: 'https://www.kanazawa21.jp/en/' },
-    ],
+    links: destinationLinks['kanazawa'],
   },
   {
     id: 'shirakawa-go',
@@ -114,10 +91,7 @@ export const destinations: Destination[] = [
     lat: 36.2576,
     lon: 136.9001,
     imageUrl: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?w=800&q=80',
-    links: [
-      { name: 'Shirakawa-go Official', url: 'https://shirakawa-go.gr.jp/en/' },
-      { name: 'Wada House', url: 'https://shirakawa-go.gr.jp/en/sightseeing/wadake/' },
-    ],
+    links: destinationLinks['shirakawa-go'],
   },
   {
     id: 'shogawa-yuran',
@@ -130,10 +104,7 @@ export const destinations: Destination[] = [
     lat: 36.5477,
     lon: 136.9196,
     imageUrl: 'https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?w=800&q=80',
-    links: [
-      { name: 'Shogawa Yuran-sen (Boat)', url: 'https://www.shogawa-yuran.co.jp/' },
-      { name: 'Toyama Tourism', url: 'https://www.toyama-tourism.jp/en/' },
-    ],
+    links: destinationLinks['shogawa-yuran'],
   },
   {
     id: 'haru-no-shijuso',
@@ -146,9 +117,7 @@ export const destinations: Destination[] = [
     lat: 36.9402357,
     lon: 137.5380884,
     imageUrl: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80',
-    links: [
-      { name: 'Toyama Tourism', url: 'https://www.toyama-tourism.jp/en/' },
-    ],
+    links: destinationLinks['haru-no-shijuso'],
   },
   {
     id: 'fujikawaguchiko',
@@ -161,10 +130,7 @@ export const destinations: Destination[] = [
     lat: 35.4986,
     lon: 138.7655,
     imageUrl: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=800&q=80',
-    links: [
-      { name: 'Fujikawaguchiko Tourism', url: 'https://fujisan.ne.jp/en/' },
-      { name: 'Mt. Fuji Official', url: 'https://www.fujisan-climb.jp/en/' },
-    ],
+    links: destinationLinks['fujikawaguchiko'],
   },
   {
     id: 'miyajima',
@@ -177,11 +143,7 @@ export const destinations: Destination[] = [
     lat: 34.2974,
     lon: 132.3198,
     imageUrl: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80',
-    links: [
-      { name: 'Miyajima Official Tourism', url: 'https://www.miyajima.or.jp/english/' },
-      { name: 'Itsukushima Shrine', url: 'https://www.itsukushimajinja.jp/en/' },
-      { name: 'Hiroshima Tourism', url: 'https://visithiroshima.net/' },
-    ],
+    links: destinationLinks['miyajima'],
   },
   {
     id: 'saga',
@@ -194,10 +156,7 @@ export const destinations: Destination[] = [
     lat: 33.2492,
     lon: 130.2989,
     imageUrl: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80',
-    links: [
-      { name: 'Saga Prefecture Tourism', url: 'https://www.sagacanvas.com/en/' },
-      { name: 'Yoshinogari Historical Park', url: 'https://www.yoshinogari.jp/en/' },
-    ],
+    links: destinationLinks['saga'],
   },
   {
     id: 'kumamoto',
@@ -210,11 +169,7 @@ export const destinations: Destination[] = [
     lat: 32.8031,
     lon: 130.7079,
     imageUrl: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?w=800&q=80',
-    links: [
-      { name: 'Kumamoto Castle', url: 'https://kumamoto-jo.jp/en/' },
-      { name: 'Visit Kumamoto', url: 'https://kumamoto.guide/en/' },
-      { name: 'Mt. Aso Volcano (JMA)', url: 'https://www.jma.go.jp/bosai/map.html#5/31.8/130.6/&elem=volcano' },
-    ],
+    links: destinationLinks['kumamoto'],
   },
   {
     id: 'nagasaki',
@@ -227,11 +182,7 @@ export const destinations: Destination[] = [
     lat: 32.7503,
     lon: 129.8779,
     imageUrl: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80',
-    links: [
-      { name: 'Visit Nagasaki', url: 'https://www.nagasaki-tabinet.com/en/' },
-      { name: 'Nagasaki Peace Memorial Museum', url: 'https://nabmuseum.jp/english/' },
-      { name: 'Glover Garden', url: 'https://www.glover-garden.jp/en/' },
-    ],
+    links: destinationLinks['nagasaki'],
   },
   {
     id: 'huis-ten-bosch',
@@ -244,9 +195,7 @@ export const destinations: Destination[] = [
     lat: 33.0897,
     lon: 129.7762,
     imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
-    links: [
-      { name: 'Huis Ten Bosch Official', url: 'https://www.huistenbosch.co.jp/english/' },
-    ],
+    links: destinationLinks['huis-ten-bosch'],
   },
   {
     id: 'hokkaido',
@@ -259,10 +208,6 @@ export const destinations: Destination[] = [
     lat: 43.0618,
     lon: 141.3545,
     imageUrl: 'https://images.unsplash.com/photo-1571108043835-c52b67b59e04?w=800&q=80',
-    links: [
-      { name: 'Visit Hokkaido', url: 'https://hokkaido.travel/en/' },
-      { name: 'Sapporo Snow Festival', url: 'https://www.snowfes.com/en/' },
-      { name: 'Farm Tomita (Furano Lavender)', url: 'https://www.farm-tomita.co.jp/en/' },
-    ],
+    links: destinationLinks['hokkaido'],
   },
 ];
