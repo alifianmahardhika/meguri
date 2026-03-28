@@ -27,6 +27,40 @@ export function HomePage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8">
+      {/* ── Intro ────────────────────────────────────────── */}
+      <div className="mb-8">
+        <p className="text-[#c0392b] text-xs font-semibold uppercase tracking-widest mb-3">
+          Japan Trip Planner
+        </p>
+        <h1
+          className="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mb-3 leading-tight"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          Plan your Japan trip,
+          <br />
+          <em className="italic text-[#c0392b]">weather-first</em>
+        </h1>
+        <p className="text-[#4a4a6a] leading-relaxed mb-5 max-w-2xl">
+          Meguri shows live 10-day weather forecasts and go/no-go recommendations for{' '}
+          {destinations.length} destinations across Japan, so you can pick the right place
+          at the right time.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 text-sm text-[#4a4a6a]">
+          {[
+            { step: '1', text: 'Choose a destination from the dropdown below' },
+            { step: '2', text: 'Check the weather score and 10-day forecast' },
+            { step: '3', text: 'Review transport routes and open directions' },
+          ].map(({ step, text }) => (
+            <div key={step} className="flex items-start gap-2.5">
+              <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#fdf2f1] text-[#c0392b] text-xs font-bold flex items-center justify-center mt-0.5">
+                {step}
+              </span>
+              <span className="text-sm leading-snug">{text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ── Destination selector ─────────────────────────── */}
       <div className="mb-8 bg-white rounded-2xl border border-[#e8e4dc] shadow-[0_2px_12px_rgba(26,26,46,0.06)] p-5">
         <label
