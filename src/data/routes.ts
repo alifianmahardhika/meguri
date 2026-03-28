@@ -103,6 +103,28 @@ export const routes: Route[] = [
     notes: 'Sanyo Shinkansen to Hiroshima, then JR Sanyo Line + ferry',
   },
 
+  // ── Kamakura ───────────────────────────────────────────
+  {
+    id: 'tokyo-kamakura-train',
+    destinationId: 'kamakura',
+    origin: 'Tokyo',
+    method: 'train',
+    duration: '1h 00m',
+    price: '¥940',
+    jrPass: true,
+    notes: 'JR Yokosuka Line from Tokyo or Shinjuku',
+  },
+  {
+    id: 'tokyo-matsudayama-train',
+    destinationId: 'matsudayama',
+    origin: 'Shinjuku (Tokyo)',
+    method: 'train',
+    duration: '1h 10m',
+    price: '¥880',
+    jrPass: false,
+    notes: 'Odakyu Odawara Line to Shin-Matsuda, then walk/taxi',
+  },
+
   // ── Kyoto ──────────────────────────────────────────────
   {
     id: 'kyoto-tokyo-shinkansen',

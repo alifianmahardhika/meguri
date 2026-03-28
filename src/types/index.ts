@@ -1,3 +1,8 @@
+export interface DestinationLink {
+  name: string;
+  url: string;
+}
+
 export interface Destination {
   id: string;
   name: string;
@@ -8,6 +13,7 @@ export interface Destination {
   lat: number;
   lon: number;
   imageUrl: string;
+  links?: DestinationLink[];
 }
 
 export interface Route {

@@ -1,4 +1,4 @@
-import type { Destination } from '../../types';
+import type { Destination, DestinationLink } from '../../types';
 import { routes } from '../../data/routes';
 import { useWeather } from '../../hooks/useWeather';
 import { getRecommendation } from '../../lib/recommendation';
@@ -107,6 +107,31 @@ export function DestinationDetail({ destination }: DestinationDetailProps) {
             </svg>
             Open in Google Maps
           </a>
+
+          {destination.links && destination.links.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-[#e8e4dc]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#4a4a6a] mb-2">
+                Official Sites
+              </p>
+              <ul className="flex flex-col gap-1.5">
+                {destination.links.map((link: DestinationLink) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-sm text-[#1a1a2e] hover:text-[#c0392b] transition-colors group"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 flex-shrink-0 text-[#4a4a6a]/40 group-hover:text-[#c0392b] transition-colors">
+                        <path fillRule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Zm6.75-3a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V3.56l-4.72 4.72a.75.75 0 0 1-1.06-1.06l4.72-4.72H11a.75.75 0 0 1-.75-.75Z" clipRule="evenodd" />
+                      </svg>
+                      <span className="truncate">{link.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       </div>
 
