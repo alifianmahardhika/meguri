@@ -13,7 +13,8 @@
       "Bash(sed -i \"s/^import { WeatherData }/import type { WeatherData }/\" /c/Users/fians/meguri/src/components/destination/WeatherForecast.tsx /c/Users/fians/meguri/src/hooks/useWeather.ts /c/Users/fians/meguri/src/lib/weather.ts)",
       "Bash(rtk git:*)",
       "Bash(git commit:*)",
-      "Bash(git rm:*)"
+      "Bash(git rm:*)",
+      "Bash(bun run:*)"
     ]
   }
 }
