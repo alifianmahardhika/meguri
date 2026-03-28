@@ -1,6 +1,7 @@
 export interface DestinationLink {
   name: string;
   url: string;
+  verified?: boolean; // true = manually confirmed working; skipped by check-links
 }
 
 export interface Destination {

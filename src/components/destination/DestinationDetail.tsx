@@ -125,7 +125,11 @@ export function DestinationDetail({ destination }: DestinationDetailProps) {
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 flex-shrink-0 text-[#4a4a6a]/40 group-hover:text-[#c0392b] transition-colors">
                         <path fillRule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Zm6.75-3a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V3.56l-4.72 4.72a.75.75 0 0 1-1.06-1.06l4.72-4.72H11a.75.75 0 0 1-.75-.75Z" clipRule="evenodd" />
                       </svg>
-                      <span className="truncate">{link.name}</span>
+                      <span className="truncate flex-1">{link.name}</span>
+                      {link.verified
+                        ? <span title="Link verified" className="flex-shrink-0 text-[10px] font-semibold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded-full">✓ verified</span>
+                        : <span title="Link not yet verified" className="flex-shrink-0 text-[10px] text-[#4a4a6a]/40">unverified</span>
+                      }
                     </a>
                   </li>
                 ))}
