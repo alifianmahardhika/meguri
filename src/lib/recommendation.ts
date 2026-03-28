@@ -5,10 +5,10 @@ function scoreDay(day: WeatherDay): number {
 
   // Weather code penalties
   const code = day.weatherCode;
-  if (code >= 95) score -= 4; // Thunderstorm
-  else if (code >= 80) score -= 2; // Showers
-  else if (code >= 61) score -= 2; // Rain
-  else if (code >= 51) score -= 1; // Drizzle
+  if (code >= 95) score -= 6;      // Thunderstorm
+  else if (code >= 80) score -= 4; // Rain/snow showers
+  else if (code >= 61) score -= 4; // Rain
+  else if (code >= 51) score -= 2; // Drizzle
   else if (code >= 45) score -= 1; // Fog
 
   // Precipitation penalty
@@ -26,6 +26,29 @@ function scoreDay(day: WeatherDay): number {
   return Math.max(0, Math.min(10, score));
 }
 
+function buildDescription(days: WeatherDay[], level: RecommendationLevel): string {
+  const rainyDays = days.filter((d) => d.weatherCode >= 51).length;
+  const stormDays = days.filter((d) => d.weatherCode >= 95).length;
+  const total = days.length;
+
+  if (stormDays > 0) {
+    return `${stormDays} stormy day${stormDays > 1 ? 's' : ''} expected across the ${total}-day window. Plan indoor alternatives and monitor forecasts closely.`;
+  }
+
+  if (level === 'great') {
+    if (rainyDays === 0) return `Mostly clear skies across all ${total} days. Excellent time to visit.`;
+    return `${rainyDays} rainy day${rainyDays > 1 ? 's' : ''} out of ${total}, but the rest look great. An umbrella for those days is all you need.`;
+  }
+  if (level === 'good') {
+    if (rainyDays === 0) return `Generally pleasant weather with comfortable temperatures across the ${total}-day window.`;
+    return `${rainyDays} rainy day${rainyDays > 1 ? 's' : ''} out of ${total}. Pack a light jacket and a compact umbrella.`;
+  }
+  if (level === 'fair') {
+    return `${rainyDays} rainy day${rainyDays > 1 ? 's' : ''} out of ${total}. Expect variable conditions — pack layers and a waterproof jacket.`;
+  }
+  return `${rainyDays} rainy or stormy day${rainyDays > 1 ? 's' : ''} out of ${total}. Challenging conditions — prioritise indoor activities and pack full rain gear.`;
+}
+
 export function getRecommendation(days: WeatherDay[]): Recommendation {
   if (days.length === 0) {
     return { level: 'fair', score: 5, label: 'No data', description: 'Weather data unavailable.' };
@@ -36,25 +59,20 @@ export function getRecommendation(days: WeatherDay[]): Recommendation {
 
   let level: RecommendationLevel;
   let label: string;
-  let description: string;
 
   if (score >= 8) {
     level = 'great';
     label = 'Excellent conditions';
-    description = 'Weather looks fantastic for your trip! Expect clear skies and comfortable temperatures.';
   } else if (score >= 6) {
     level = 'good';
     label = 'Good conditions';
-    description = 'Generally good weather with minor disruptions. A light jacket or umbrella may come in handy.';
   } else if (score >= 4) {
     level = 'fair';
     label = 'Mixed conditions';
-    description = 'Expect some rain and variable weather. Pack layers and a good waterproof jacket.';
   } else {
     level = 'poor';
     label = 'Challenging weather';
-    description = 'Significant rain, storms, or extreme temperatures expected. Plan indoor activities and pack accordingly.';
   }
 
-  return { level, score, label, description };
+  return { level, score, label, description: buildDescription(days, level) };
 }
