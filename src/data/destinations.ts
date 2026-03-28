@@ -47,6 +47,7 @@ export const destinations: Destination[] = [
     lon: 139.1492,
     imageUrl: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80',
     links: [
+      { name: 'Nishihirahata Park (Herb Garden)', url: 'https://nisihira-park.org/herb00/' },
       { name: 'Matsuda Town Official', url: 'https://www.town.matsuda.kanagawa.jp/' },
       { name: 'Kanagawa Tourism', url: 'https://www.kanagawa-kankou.or.jp/en/' },
     ],
