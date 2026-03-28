@@ -4,7 +4,7 @@ export function Footer() {
       <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <span className="text-[#c0392b] text-lg font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
-            廻
+            巡
           </span>
           <span className="text-[#1a1a2e] font-medium text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>
             Meguri

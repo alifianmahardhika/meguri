@@ -6,7 +6,7 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
           <span className="text-[#c0392b] text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
-            廻
+            巡
           </span>
           <span className="text-[#1a1a2e] font-semibold text-lg tracking-wide" style={{ fontFamily: "'Playfair Display', serif" }}>
             Meguri
