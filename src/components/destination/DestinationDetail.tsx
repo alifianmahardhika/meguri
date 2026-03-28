@@ -7,6 +7,7 @@ import { Recommendation } from './Recommendation';
 import { RouteOptions } from './RouteOptions';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
 import { Badge } from '../ui/Badge';
+import { ShareButtons } from '../ui/ShareButtons';
 
 interface DestinationDetailProps {
   destination: Destination;
@@ -143,6 +144,12 @@ export function DestinationDetail({ destination }: DestinationDetailProps) {
       <section className="bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(26,26,46,0.08)]">
         <RouteOptions routes={destinationRoutes} destinationName={destination.name} />
       </section>
+
+      {/* Share */}
+      <div className="flex items-center justify-center gap-3 pt-2">
+        <span className="text-sm text-[#4a4a6a]">Share</span>
+        <ShareButtons destinationName={destination.name} destinationNameJa={destination.nameJa} />
+      </div>
     </div>
   );
 }
