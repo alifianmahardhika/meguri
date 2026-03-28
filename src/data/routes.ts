@@ -1,7 +1,7 @@
 import type { Route } from '../types';
 
 export const routes: Route[] = [
-  // Tokyo routes
+  // ── Tokyo ──────────────────────────────────────────────
   {
     id: 'tokyo-kyoto-shinkansen',
     destinationId: 'kyoto',
@@ -23,6 +23,16 @@ export const routes: Route[] = [
     notes: 'Tokaido Shinkansen to Shin-Osaka',
   },
   {
+    id: 'tokyo-kanazawa-shinkansen',
+    destinationId: 'kanazawa',
+    origin: 'Tokyo',
+    method: 'shinkansen',
+    duration: '2h 30m',
+    price: '¥14,380',
+    jrPass: true,
+    notes: 'Hokuriku Shinkansen (Kagayaki/Hakutaka)',
+  },
+  {
     id: 'tokyo-toyama-shinkansen',
     destinationId: 'haru-no-shijuso',
     origin: 'Tokyo',
@@ -31,6 +41,16 @@ export const routes: Route[] = [
     price: '¥12,960',
     jrPass: true,
     notes: 'Hokuriku Shinkansen (Kagayaki/Hakutaka)',
+  },
+  {
+    id: 'tokyo-shogawa-shinkansen',
+    destinationId: 'shogawa-yuran',
+    origin: 'Tokyo',
+    method: 'shinkansen',
+    duration: '3h 00m',
+    price: '¥13,640',
+    jrPass: true,
+    notes: 'Hokuriku Shinkansen to Shin-Takaoka, then local bus',
   },
   {
     id: 'shinjuku-fuji-bus',
@@ -52,7 +72,38 @@ export const routes: Route[] = [
     jrPass: false,
     notes: 'JR Chuo Line to Otsuki, then Fujikyu Railway',
   },
-  // Kyoto routes
+  {
+    id: 'tokyo-hokkaido-flight',
+    destinationId: 'hokkaido',
+    origin: 'Haneda (Tokyo)',
+    method: 'flight',
+    duration: '1h 30m',
+    price: '¥8,000~',
+    jrPass: false,
+    notes: 'ANA/JAL to New Chitose Airport (CTS)',
+  },
+  {
+    id: 'tokyo-hokkaido-shinkansen',
+    destinationId: 'hokkaido',
+    origin: 'Tokyo',
+    method: 'shinkansen',
+    duration: '4h 10m',
+    price: '¥22,690',
+    jrPass: true,
+    notes: 'Tohoku + Hokkaido Shinkansen to Shin-Hakodate-Hokuto',
+  },
+  {
+    id: 'tokyo-miyajima-shinkansen',
+    destinationId: 'miyajima',
+    origin: 'Tokyo',
+    method: 'shinkansen',
+    duration: '4h 00m',
+    price: '¥19,440',
+    jrPass: true,
+    notes: 'Sanyo Shinkansen to Hiroshima, then JR Sanyo Line + ferry',
+  },
+
+  // ── Kyoto ──────────────────────────────────────────────
   {
     id: 'kyoto-tokyo-shinkansen',
     destinationId: 'tokyo',
@@ -73,7 +124,28 @@ export const routes: Route[] = [
     jrPass: true,
     notes: 'JR Special Rapid or Hankyu Line',
   },
-  // Osaka routes
+  {
+    id: 'kyoto-kanazawa-shinkansen',
+    destinationId: 'kanazawa',
+    origin: 'Kyoto',
+    method: 'shinkansen',
+    duration: '0h 45m',
+    price: '¥7,260',
+    jrPass: true,
+    notes: 'Hokuriku Shinkansen (Tsuruga transfer)',
+  },
+  {
+    id: 'kyoto-shirakawa-bus',
+    destinationId: 'shirakawa-go',
+    origin: 'Kyoto',
+    method: 'bus',
+    duration: '2h 30m',
+    price: '¥3,500',
+    jrPass: false,
+    notes: 'Nohi Bus direct highway bus',
+  },
+
+  // ── Osaka ──────────────────────────────────────────────
   {
     id: 'osaka-kyoto-train',
     destinationId: 'kyoto',
@@ -94,9 +166,86 @@ export const routes: Route[] = [
     jrPass: true,
     notes: 'Tokaido Shinkansen (Nozomi/Hikari)',
   },
-  // Toyama/Haru no Shijuso routes
   {
-    id: 'toyama-tokyo-shinkansen',
+    id: 'osaka-miyajima-shinkansen',
+    destinationId: 'miyajima',
+    origin: 'Osaka (Shin-Osaka)',
+    method: 'shinkansen',
+    duration: '1h 45m',
+    price: '¥11,200',
+    jrPass: true,
+    notes: 'Sanyo Shinkansen to Hiroshima, then JR Sanyo Line + ferry',
+  },
+
+  // ── Kanazawa ───────────────────────────────────────────
+  {
+    id: 'kanazawa-tokyo-shinkansen',
+    destinationId: 'tokyo',
+    origin: 'Kanazawa',
+    method: 'shinkansen',
+    duration: '2h 30m',
+    price: '¥14,380',
+    jrPass: true,
+    notes: 'Hokuriku Shinkansen (Kagayaki/Hakutaka)',
+  },
+  {
+    id: 'kanazawa-shirakawa-bus',
+    destinationId: 'shirakawa-go',
+    origin: 'Kanazawa',
+    method: 'bus',
+    duration: '1h 15m',
+    price: '¥1,900',
+    jrPass: false,
+    notes: 'Hokutetsu/Nohi Bus — most popular day-trip route',
+  },
+  {
+    id: 'kanazawa-shogawa-bus',
+    destinationId: 'shogawa-yuran',
+    origin: 'Kanazawa',
+    method: 'bus',
+    duration: '1h 30m',
+    price: '¥1,600',
+    jrPass: false,
+    notes: 'Kaetsunou Bus via Route 156',
+  },
+
+  // ── Shirakawa-go ───────────────────────────────────────
+  {
+    id: 'shirakawa-kanazawa-bus',
+    destinationId: 'kanazawa',
+    origin: 'Shirakawa-go',
+    method: 'bus',
+    duration: '1h 15m',
+    price: '¥1,900',
+    jrPass: false,
+    notes: 'Hokutetsu/Nohi Bus',
+  },
+  {
+    id: 'shirakawa-takayama-bus',
+    destinationId: 'shogawa-yuran',
+    origin: 'Shirakawa-go',
+    method: 'bus',
+    duration: '0h 50m',
+    price: '¥1,000',
+    jrPass: false,
+    notes: 'Nohi Bus toward Takayama direction',
+  },
+
+  // ── Shogawa Yuran ──────────────────────────────────────
+  {
+    id: 'shogawa-takaoka-train',
+    destinationId: 'haru-no-shijuso',
+    origin: 'Shin-Takaoka',
+    method: 'train',
+    duration: '1h 00m',
+    price: '¥1,200',
+    jrPass: false,
+    notes: 'JR Johana Line to Fukumitsu, then bus',
+  },
+
+  // ── Haru no Shijuso ────────────────────────────────────
+  {
+    id: 'harunoshijuso-tokyo-shinkansen',
     destinationId: 'tokyo',
     origin: 'Toyama',
     method: 'shinkansen',
@@ -106,16 +255,17 @@ export const routes: Route[] = [
     notes: 'Hokuriku Shinkansen (Kagayaki/Hakutaka)',
   },
   {
-    id: 'toyama-kanazawa-train',
-    destinationId: 'haru-no-shijuso',
-    origin: 'Kanazawa',
-    method: 'train',
-    duration: '0h 45m',
+    id: 'harunoshijuso-kanazawa-shinkansen',
+    destinationId: 'kanazawa',
+    origin: 'Toyama',
+    method: 'shinkansen',
+    duration: '0h 20m',
     price: '¥3,060',
     jrPass: true,
     notes: 'Hokuriku Shinkansen',
   },
-  // Fujikawaguchiko routes
+
+  // ── Fujikawaguchiko ────────────────────────────────────
   {
     id: 'fuji-shinjuku-bus',
     destinationId: 'tokyo',
@@ -125,5 +275,167 @@ export const routes: Route[] = [
     price: '¥2,200',
     jrPass: false,
     notes: 'Keio Bus Highway Express to Shinjuku',
+  },
+
+  // ── Miyajima ───────────────────────────────────────────
+  {
+    id: 'miyajima-hiroshima-ferry',
+    destinationId: 'miyajima',
+    origin: 'Hiroshima',
+    method: 'ferry',
+    duration: '0h 30m',
+    price: '¥200',
+    jrPass: true,
+    notes: 'JR Miyajima Ferry from Miyajimaguchi',
+  },
+  {
+    id: 'miyajima-osaka-shinkansen',
+    destinationId: 'osaka',
+    origin: 'Hiroshima (near Miyajima)',
+    method: 'shinkansen',
+    duration: '1h 45m',
+    price: '¥11,200',
+    jrPass: true,
+    notes: 'Sanyo Shinkansen from Hiroshima to Shin-Osaka',
+  },
+
+  // ── Saga ───────────────────────────────────────────────
+  {
+    id: 'saga-fukuoka-train',
+    destinationId: 'saga',
+    origin: 'Hakata (Fukuoka)',
+    method: 'train',
+    duration: '0h 35m',
+    price: '¥1,290',
+    jrPass: true,
+    notes: 'JR Nagasaki Line Limited Express',
+  },
+  {
+    id: 'saga-nagasaki-train',
+    destinationId: 'nagasaki',
+    origin: 'Saga',
+    method: 'train',
+    duration: '1h 20m',
+    price: '¥3,080',
+    jrPass: true,
+    notes: 'JR Nagasaki Line (transfer at Tosu or Hizen-Yamaguchi)',
+  },
+  {
+    id: 'saga-huis-ten-bosch-train',
+    destinationId: 'huis-ten-bosch',
+    origin: 'Saga',
+    method: 'train',
+    duration: '1h 10m',
+    price: '¥2,860',
+    jrPass: true,
+    notes: 'JR Nagasaki Line to Huis Ten Bosch Station',
+  },
+
+  // ── Kumamoto ───────────────────────────────────────────
+  {
+    id: 'kumamoto-fukuoka-shinkansen',
+    destinationId: 'kumamoto',
+    origin: 'Hakata (Fukuoka)',
+    method: 'shinkansen',
+    duration: '0h 35m',
+    price: '¥5,130',
+    jrPass: true,
+    notes: 'Kyushu Shinkansen (Sakura/Tsubame)',
+  },
+  {
+    id: 'kumamoto-osaka-shinkansen',
+    destinationId: 'kumamoto',
+    origin: 'Osaka (Shin-Osaka)',
+    method: 'shinkansen',
+    duration: '3h 00m',
+    price: '¥21,810',
+    jrPass: true,
+    notes: 'Sanyo + Kyushu Shinkansen (Sakura direct)',
+  },
+  {
+    id: 'kumamoto-nagasaki-train',
+    destinationId: 'nagasaki',
+    origin: 'Kumamoto',
+    method: 'train',
+    duration: '2h 30m',
+    price: '¥5,720',
+    jrPass: true,
+    notes: 'Kyushu Shinkansen to Shin-Tosu, then Limited Express Kamome',
+  },
+
+  // ── Nagasaki ───────────────────────────────────────────
+  {
+    id: 'nagasaki-fukuoka-train',
+    destinationId: 'nagasaki',
+    origin: 'Hakata (Fukuoka)',
+    method: 'train',
+    duration: '2h 00m',
+    price: '¥4,720',
+    jrPass: true,
+    notes: 'Limited Express Kamome (West Kyushu Shinkansen portion)',
+  },
+  {
+    id: 'nagasaki-huis-ten-bosch-train',
+    destinationId: 'huis-ten-bosch',
+    origin: 'Nagasaki',
+    method: 'train',
+    duration: '1h 40m',
+    price: '¥2,420',
+    jrPass: true,
+    notes: 'Limited Express Kamome toward Hakata',
+  },
+  {
+    id: 'nagasaki-saga-train',
+    destinationId: 'saga',
+    origin: 'Nagasaki',
+    method: 'train',
+    duration: '1h 20m',
+    price: '¥3,080',
+    jrPass: true,
+    notes: 'JR Nagasaki Line',
+  },
+
+  // ── Huis Ten Bosch ─────────────────────────────────────
+  {
+    id: 'htb-fukuoka-train',
+    destinationId: 'huis-ten-bosch',
+    origin: 'Hakata (Fukuoka)',
+    method: 'train',
+    duration: '1h 50m',
+    price: '¥4,400',
+    jrPass: true,
+    notes: 'Limited Express Huis Ten Bosch direct',
+  },
+  {
+    id: 'htb-nagasaki-train',
+    destinationId: 'nagasaki',
+    origin: 'Huis Ten Bosch',
+    method: 'train',
+    duration: '1h 40m',
+    price: '¥2,420',
+    jrPass: true,
+    notes: 'Limited Express Kamome toward Nagasaki',
+  },
+
+  // ── Hokkaido ───────────────────────────────────────────
+  {
+    id: 'hokkaido-tokyo-flight',
+    destinationId: 'tokyo',
+    origin: 'New Chitose (Sapporo)',
+    method: 'flight',
+    duration: '1h 30m',
+    price: '¥8,000~',
+    jrPass: false,
+    notes: 'ANA/JAL to Haneda or Narita',
+  },
+  {
+    id: 'hokkaido-niseko-train',
+    destinationId: 'hokkaido',
+    origin: 'Sapporo',
+    method: 'train',
+    duration: '2h 00m',
+    price: '¥2,700',
+    jrPass: true,
+    notes: 'JR Hakodate Line to Niseko/Kutchan',
   },
 ];
