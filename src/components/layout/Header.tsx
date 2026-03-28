@@ -13,12 +13,6 @@ export function Header() {
           </span>
         </Link>
         <nav className="flex items-center gap-6">
-          <Link
-            to="/"
-            className="text-sm text-[#4a4a6a] hover:text-[#c0392b] transition-colors"
-          >
-            Destinations
-          </Link>
           <a
             href="https://open-meteo.com"
             target="_blank"

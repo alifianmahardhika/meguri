@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun create:*)",
+      "Bash(cp -r /c/Users/fians/meguri/vite-project/* /c/Users/fians/meguri/)",
+      "Bash(cp -r /c/Users/fians/meguri/vite-project/.* /c/Users/fians/meguri/)",
+      "Bash(bun add:*)",
+      "Bash(rtk bun:*)",
+      "Bash(sed -i \"s/^import { Destination }/import type { Destination }/\" /c/Users/fians/meguri/src/components/destination/DestinationCard.tsx /c/Users/fians/meguri/src/data/destinations.ts)",
+      "Bash(sed -i \"s/^import { Recommendation }/import type { Recommendation }/\" /c/Users/fians/meguri/src/components/destination/Recommendation.tsx)",
+      "Bash(sed -i \"s/^import { Route }/import type { Route }/\" /c/Users/fians/meguri/src/components/destination/RouteOptions.tsx /c/Users/fians/meguri/src/data/routes.ts)",
+      "Bash(sed -i \"s/^import { WeatherDay as WeatherDayType/import type { WeatherDay as WeatherDayType/\" /c/Users/fians/meguri/src/components/destination/WeatherDay.tsx)",
+      "Bash(sed -i \"s/^import { WeatherData }/import type { WeatherData }/\" /c/Users/fians/meguri/src/components/destination/WeatherForecast.tsx /c/Users/fians/meguri/src/hooks/useWeather.ts /c/Users/fians/meguri/src/lib/weather.ts)",
+      "Bash(rtk git:*)",
+      "Bash(git commit:*)",
+      "Bash(git rm:*)"
+    ]
+  }
+}

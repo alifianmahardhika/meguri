@@ -1,53 +1,109 @@
+import { useParams, useNavigate } from 'react-router-dom';
 import { destinations } from '../data/destinations';
-import { DestinationCard } from '../components/destination/DestinationCard';
+import { DestinationDetail } from '../components/destination/DestinationDetail';
+
+// Group destinations by broad region for sidebar display
+const REGION_ORDER = ['Hokkaido', 'Kanto', 'Chubu', 'Hokuriku', 'Kansai', 'Chugoku', 'Kyushu'];
+
+function broadRegion(region: string): string {
+  if (region.startsWith('Hokkaido')) return 'Hokkaido';
+  if (region.startsWith('Kanto')) return 'Kanto';
+  if (region.startsWith('Kansai')) return 'Kansai';
+  if (region.startsWith('Chubu')) return 'Chubu';
+  if (region.startsWith('Hokuriku')) return 'Hokuriku';
+  if (region.startsWith('Chugoku')) return 'Chugoku';
+  if (region.startsWith('Kyushu')) return 'Kyushu';
+  return region;
+}
+
+const grouped = REGION_ORDER.reduce<Record<string, typeof destinations>>((acc, r) => {
+  acc[r] = destinations.filter((d) => broadRegion(d.region) === r);
+  return acc;
+}, {});
 
 export function HomePage() {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+
+  const selected = destinations.find((d) => d.id === id) ?? destinations[0];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      {/* Hero */}
-      <div className="text-center mb-16">
-        <p className="text-[#c0392b] text-sm font-semibold uppercase tracking-widest mb-4">
-          Japan Trip Planner
-        </p>
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#1a1a2e] mb-6 leading-tight"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
-          Discover Japan,
-          <br />
-          <em className="italic text-[#c0392b]">season by season</em>
-        </h1>
-        <p className="text-lg text-[#4a4a6a] max-w-2xl mx-auto leading-relaxed">
-          Live 10-day weather forecasts, go/no-go travel recommendations, and transportation
-          routes for Japan's most captivating destinations.
-        </p>
+    <div className="flex h-[calc(100vh-4rem)]">
+      {/* ── Sidebar ──────────────────────────────────────── */}
+      <aside className="hidden md:flex flex-col w-64 lg:w-72 flex-shrink-0 border-r border-[#e8e4dc] overflow-y-auto bg-white">
+        <div className="p-4 border-b border-[#e8e4dc]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#4a4a6a]">
+            {destinations.length} Destinations
+          </p>
+        </div>
+        <nav className="flex-1 py-2">
+          {REGION_ORDER.filter((r) => grouped[r]?.length > 0).map((region) => (
+            <div key={region}>
+              <p className="px-4 pt-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#4a4a6a]/50">
+                {region}
+              </p>
+              {grouped[region].map((dest) => {
+                const isActive = dest.id === selected.id;
+                return (
+                  <button
+                    key={dest.id}
+                    onClick={() => navigate(`/${dest.id}`)}
+                    className={`w-full text-left px-4 py-2.5 flex items-center gap-3 transition-colors group ${
+                      isActive
+                        ? 'bg-[#fdf2f1] border-r-2 border-[#c0392b]'
+                        : 'hover:bg-[#faf8f5]'
+                    }`}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <p
+                        className={`text-sm font-medium truncate ${
+                          isActive ? 'text-[#c0392b]' : 'text-[#1a1a2e] group-hover:text-[#c0392b]'
+                        } transition-colors`}
+                      >
+                        {dest.name}
+                      </p>
+                      <p
+                        className="text-[11px] text-[#4a4a6a]/60 truncate"
+                        style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+                      >
+                        {dest.nameJa}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      {/* ── Mobile top strip ─────────────────────────────── */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#e8e4dc] overflow-x-auto">
+        <div className="flex gap-1 px-3 py-2 min-w-max">
+          {destinations.map((dest) => {
+            const isActive = dest.id === selected.id;
+            return (
+              <button
+                key={dest.id}
+                onClick={() => navigate(`/${dest.id}`)}
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#c0392b] text-white'
+                    : 'bg-[#f0ede6] text-[#4a4a6a] hover:bg-[#e8e4dc]'
+                }`}
+              >
+                {dest.name}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Destination grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {destinations.map((dest) => (
-          <DestinationCard key={dest.id} destination={dest} />
-        ))}
-      </div>
-
-      {/* Info strip */}
-      <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-        {[
-          { icon: '🌤', title: 'Live Weather', desc: '10-day forecasts updated every 30 minutes' },
-          { icon: '🚄', title: 'Route Options', desc: 'Shinkansen, bus, and local train connections' },
-          { icon: '✓', title: 'Go/No-Go Rating', desc: 'AI-scored recommendations per destination' },
-        ].map((item) => (
-          <div key={item.title} className="bg-white rounded-2xl p-6 shadow-[0_2px_12px_rgba(26,26,46,0.06)]">
-            <div className="text-3xl mb-3">{item.icon}</div>
-            <h3
-              className="font-semibold text-[#1a1a2e] mb-1"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {item.title}
-            </h3>
-            <p className="text-sm text-[#4a4a6a]">{item.desc}</p>
-          </div>
-        ))}
+      {/* ── Detail panel ─────────────────────────────────── */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 pb-20 md:pb-8">
+          <DestinationDetail key={selected.id} destination={selected} />
+        </div>
       </div>
     </div>
   );
