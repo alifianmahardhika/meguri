@@ -82,7 +82,7 @@ export function DestinationDetail({ destination }: DestinationDetailProps) {
           >
             Location
           </h2>
-          <dl className="flex flex-col gap-2 text-sm">
+          <dl className="flex flex-col gap-2 text-sm mb-4">
             <div className="flex justify-between gap-4">
               <dt className="text-[#4a4a6a]">Region</dt>
               <dd className="font-medium text-[#1a1a2e] text-right">{destination.region}</dd>
@@ -96,6 +96,17 @@ export function DestinationDetail({ destination }: DestinationDetailProps) {
               <dd className="font-medium text-[#1a1a2e]">{destination.lon}°E</dd>
             </div>
           </dl>
+          <a
+            href={`https://www.google.com/maps/dir/?api=1&destination=${destination.lat},${destination.lon}&destination_place_id=${encodeURIComponent(destination.name)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#fdf2f1] border border-[#f5c6c2] text-[#c0392b] text-sm font-medium hover:bg-[#c0392b] hover:text-white hover:border-[#c0392b] transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Open in Google Maps
+          </a>
         </section>
       </div>
 
