@@ -41,9 +41,8 @@ export function HomePage() {
           <em className="italic text-[#c0392b]">weather-first</em>
         </h1>
         <p className="text-[#4a4a6a] leading-relaxed mb-5 max-w-2xl">
-          Meguri shows live 10-day weather forecasts and go/no-go recommendations for{' '}
-          {destinations.length} destinations across Japan, so you can pick the right place
-          at the right time.
+          Meguri shows live 10-day weather forecasts and go/no-go recommendations for
+          destinations across Japan, so you can pick the right place at the right time.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 text-sm text-[#4a4a6a]">
           {[
