@@ -45,8 +45,8 @@ export const destinations: Destination[] = [
     description:
       'Hidden in the Toyama highlands, this secret valley blooms with four flowers simultaneously in spring—cherry blossoms, yellow rapeseed, white tulips, and red poppies—creating a breathtaking natural tapestry.',
     highlights: ['Spring Four Seasons', 'Tulip Festival', 'Toyama Bay Seafood', 'Rural Villages', 'Mountain Views'],
-    lat: 36.6953,
-    lon: 137.2114,
+    lat: 36.9402357,
+    lon: 137.5380884,
     imageUrl: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80',
   },
   {
