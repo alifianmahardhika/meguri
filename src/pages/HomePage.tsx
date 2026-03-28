@@ -30,51 +30,62 @@ export function HomePage() {
   return (
     <div className="flex h-[calc(100vh-4rem)]">
       {/* ── Sidebar ──────────────────────────────────────── */}
-      <aside className="hidden md:flex flex-col w-64 lg:w-72 flex-shrink-0 border-r border-[#e8e4dc] overflow-y-auto bg-white">
-        <div className="p-4 border-b border-[#e8e4dc]">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#4a4a6a]">
-            {destinations.length} Destinations
+      <aside className="hidden md:flex flex-col w-64 lg:w-72 flex-shrink-0 border-r border-[#e8e4dc] bg-white">
+        <div className="p-6 flex flex-col gap-5">
+          <div>
+            <label
+              htmlFor="destination-select"
+              className="block text-xs font-semibold uppercase tracking-widest text-[#4a4a6a] mb-2"
+            >
+              Select Destination
+            </label>
+            <div className="relative">
+              <select
+                id="destination-select"
+                value={selected.id}
+                onChange={(e) => navigate(`/${e.target.value}`)}
+                className="w-full appearance-none bg-[#faf8f5] border border-[#e8e4dc] rounded-xl px-4 py-3 pr-9 text-sm font-medium text-[#1a1a2e] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#c0392b]/30 focus:border-[#c0392b] transition-colors"
+              >
+                {REGION_ORDER.filter((r) => grouped[r]?.length > 0).map((region) => (
+                  <optgroup key={region} label={region}>
+                    {grouped[region].map((dest) => (
+                      <option key={dest.id} value={dest.id}>
+                        {dest.name} — {dest.nameJa}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#4a4a6a]">
+                ▾
+              </span>
+            </div>
+          </div>
+
+          {/* Selected destination summary card */}
+          <div className="rounded-xl border border-[#e8e4dc] p-4 flex flex-col gap-2 bg-[#faf8f5]">
+            <p
+              className="text-xs text-[#4a4a6a]/60"
+              style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+            >
+              {selected.nameJa}
+            </p>
+            <p className="font-semibold text-[#1a1a2e]" style={{ fontFamily: "'Playfair Display', serif" }}>
+              {selected.name}
+            </p>
+            <p className="text-xs text-[#4a4a6a] leading-relaxed line-clamp-3">
+              {selected.description}
+            </p>
+            <div className="pt-1 flex flex-col gap-1 text-xs text-[#4a4a6a]/70 border-t border-[#e8e4dc] mt-1">
+              <span>{selected.region}</span>
+              <span>{selected.lat}°N, {selected.lon}°E</span>
+            </div>
+          </div>
+
+          <p className="text-[10px] text-[#4a4a6a]/40 text-center">
+            {destinations.length} destinations · live weather
           </p>
         </div>
-        <nav className="flex-1 py-2">
-          {REGION_ORDER.filter((r) => grouped[r]?.length > 0).map((region) => (
-            <div key={region}>
-              <p className="px-4 pt-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#4a4a6a]/50">
-                {region}
-              </p>
-              {grouped[region].map((dest) => {
-                const isActive = dest.id === selected.id;
-                return (
-                  <button
-                    key={dest.id}
-                    onClick={() => navigate(`/${dest.id}`)}
-                    className={`w-full text-left px-4 py-2.5 flex items-center gap-3 transition-colors group ${
-                      isActive
-                        ? 'bg-[#fdf2f1] border-r-2 border-[#c0392b]'
-                        : 'hover:bg-[#faf8f5]'
-                    }`}
-                  >
-                    <div className="flex-1 min-w-0">
-                      <p
-                        className={`text-sm font-medium truncate ${
-                          isActive ? 'text-[#c0392b]' : 'text-[#1a1a2e] group-hover:text-[#c0392b]'
-                        } transition-colors`}
-                      >
-                        {dest.name}
-                      </p>
-                      <p
-                        className="text-[11px] text-[#4a4a6a]/60 truncate"
-                        style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-                      >
-                        {dest.nameJa}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </nav>
       </aside>
 
       {/* ── Mobile top strip ─────────────────────────────── */}
